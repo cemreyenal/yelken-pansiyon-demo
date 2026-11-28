@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pansiyon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--gece:#0b2233;--deniz:#0f5470;--turkuaz:#1aa3a8;--gun:#ffb547;--mercan:#ff7a59;--kum:#fbf6ee;--yazi:#16242c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--yazi);background:var(--kum);overflow-x:hidden}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;transition:.35s}
+nav.dolu{background:rgba(11,34,51,.92);backdrop-filter:blur(10px);padding:12px 5vw;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.logo{font-family:"Playfair Display";font-size:24px;font-weight:800;color:#fff;display:flex;gap:8px;align-items:center}
+.menu{display:flex;gap:28px;color:#fff;font-weight:500;font-size:15px}
+.menu a{opacity:.85;transition:.2s}.menu a:hover{opacity:1;color:var(--gun)}
+.nav-btn{background:var(--gun);color:var(--gece);padding:10px 20px;border-radius:40px;font-weight:700;font-size:14px}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;color:#fff;display:flex;align-items:center;
+  background:#0f5470 center/cover no-repeat}
+.hero-foto{position:absolute;inset:-5%;background-size:cover;background-position:center;animation:zoom 24s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero-karart{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,34,51,.85) 0%,rgba(11,34,51,.45) 55%,rgba(11,34,51,.1) 100%),linear-gradient(0deg,rgba(11,34,51,.5),transparent 40%)}
+.gunes{position:absolute;left:50%;bottom:22%;width:240px;height:240px;margin-left:-120px;border-radius:50%;
+  background:radial-gradient(circle,#fff3c4 0%,#ffcf6b 45%,rgba(255,150,80,0) 70%);animation:nefes 6s ease-in-out infinite}
+@keyframes nefes{50%{transform:scale(1.08);opacity:.9}}
+.yildiz{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:parla 3s infinite}
+@keyframes parla{50%{opacity:.2}}
+.dalga{position:absolute;left:0;width:200%;bottom:0;animation:kay linear infinite}
+@keyframes kay{to{transform:translateX(-50%)}}
+.tekne{position:absolute;bottom:17%;left:-120px;font-size:46px;animation:yelken 38s linear infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+@keyframes yelken{0%{left:-120px;transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}100%{left:110%;transform:translateY(0) rotate(-2deg)}}
+.martı{position:absolute;font-size:20px;opacity:.8;animation:uc 18s linear infinite}
+@keyframes uc{from{transform:translateX(-10vw)}to{transform:translateX(110vw)}}
+.hero-ic{position:relative;z-index:5;padding:0 5vw;max-width:820px}
+.rozet{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+  backdrop-filter:blur(6px);padding:8px 16px;border-radius:40px;font-size:14px;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,7vw,84px);line-height:1.02;margin-bottom:20px;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.hero h1 em{font-style:italic;color:var(--gun)}
+.hero p{font-size:clamp(17px,2vw,21px);opacity:.92;max-width:560px;margin-bottom:34px}
+.btnler{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:16px 32px;border-radius:50px;font-weight:700;font-size:16px;cursor:pointer;border:none;transition:.25s;display:inline-flex;gap:8px;align-items:center}
+.btn-ana{background:var(--gun);color:var(--gece);box-shadow:0 10px 30px rgba(255,181,71,.45)}
+.btn-ana:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(255,181,71,.6)}
+.btn-cam{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+
+/* ARAMA ÇUBUĞU */
+.arama{position:relative;z-index:20;max-width:1000px;margin:-60px auto 0;background:#fff;border-radius:22px;
+  box-shadow:0 25px 60px rgba(11,34,51,.18);display:grid;grid-template-columns:repeat(4,1fr) auto;gap:0;overflow:hidden}
+.alan{padding:20px 24px;border-right:1px solid #eee}
+.alan label{display:block;font-size:12px;font-weight:700;color:#8a979d;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.alan input,.alan select{border:none;font:500 16px Inter;color:var(--yazi);width:100%;background:none;outline:none}
+.arama button{background:linear-gradient(135deg,var(--turkuaz),var(--deniz));color:#fff;border:none;padding:0 34px;font:700 16px Inter;cursor:pointer}
+
+/* SAYAÇLAR */
+.sayaclar{max-width:1100px;margin:80px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:0 5vw;text-align:center}
+.sayac b{display:block;font-family:"Playfair Display";font-size:52px;color:var(--deniz);line-height:1}
+.sayac span{color:#6b7a80;font-size:15px}
+
+section{padding:110px 5vw}
+.kap{max-width:1180px;margin:auto}
+.etiket{color:var(--mercan);font-weight:700;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+h2{font-size:clamp(34px,4.5vw,54px);line-height:1.1;margin:10px 0 18px}
+.bas{max-width:640px;margin-bottom:56px}
+.bas p{color:#5d6c72;font-size:18px}
+
+/* ODALAR */
+.odalar{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.oda{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 40px rgba(11,34,51,.08);transition:.35s}
+.oda:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(11,34,51,.16)}
+.oda-gorsel{height:240px;position:relative;overflow:hidden}
+.oda-gorsel svg{width:100%;height:100%;transition:.6s}
+.oda-gorsel img{width:100%;height:100%;object-fit:cover;display:block;transition:.6s}
+.oda:hover .oda-gorsel svg,.oda:hover .oda-gorsel img{transform:scale(1.07)}
+.oda-gorsel{background:linear-gradient(135deg,#1aa3a8,#0f5470)}
+.populer{position:absolute;top:16px;left:16px;background:var(--mercan);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px}
+.oda-ic{padding:26px}
+.oda h3{font-size:24px;margin-bottom:8px}
+.ozler{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.ozler span{background:var(--kum);font-size:13px;padding:6px 12px;border-radius:20px}
+.oda-alt{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0ebe3;padding-top:18px}
+.fiyat{font-size:26px;font-weight:700;color:var(--deniz)}.fiyat small{font-size:14px;color:#8a979d;font-weight:500}
+.mini{background:var(--gece);color:#fff;padding:10px 18px;border-radius:30px;font-weight:600;font-size:14px}
+
+/* DENEYİM - koyu */
+.koyu{background:var(--gece);color:#fff;position:relative;overflow:hidden}
+.koyu .bas p{color:#a9bcc5}
+.deneyim{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.kart{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:32px 26px;transition:.3s}
+.kart:hover{background:rgba(255,255,255,.1);transform:translateY(-6px)}
+.kart .ik{font-size:40px;margin-bottom:16px}
+.kart h3{font-size:22px;margin-bottom:8px}.kart p{color:#a9bcc5;font-size:15px;line-height:1.6}
+
+/* KEŞFET */
+.kesfet{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:230px 230px;gap:18px}
+.yer{border-radius:22px;position:relative;overflow:hidden;color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:flex-end}
+.yer:first-child{grid-row:span 2}
+.yer::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.55))}
+.yer *{position:relative;z-index:2}
+.yer h3{font-size:24px}.yer span{font-size:14px;opacity:.9}
+
+/* YORUMLAR */
+.yorum-ust{display:flex;align-items:center;gap:24px;background:#fff;border-radius:24px;padding:32px;box-shadow:0 10px 40px rgba(11,34,51,.07);margin-bottom:28px}
+.buyuk-puan{font-family:"Playfair Display";font-size:72px;color:var(--deniz);line-height:1}
+.yildizlar{color:var(--gun);font-size:24px;letter-spacing:2px}
+.temalar{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tema{background:#fff;border-radius:22px;padding:28px;box-shadow:0 10px 30px rgba(11,34,51,.06)}
+.tema b{font-size:34px;color:var(--turkuaz);font-family:"Playfair Display"}
+.tema p{color:#5d6c72;margin-top:6px}
+.bar{height:8px;background:#eef3f4;border-radius:10px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--turkuaz),var(--deniz));border-radius:10px;transition:1.4s}
+
+/* CTA */
+.cta{margin:0 5vw 110px;border-radius:34px;padding:80px 6vw;color:#fff;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--deniz),var(--turkuaz))}
+.cta h2{color:#fff}.cta p{opacity:.9;font-size:19px;margin-bottom:30px}
+
+footer{background:var(--gece);color:#a9bcc5;padding:60px 5vw 30px}
+.alt-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;margin-bottom:14px;font-size:16px}footer p{margin-bottom:8px;font-size:15px}
+.telif{max-width:1180px;margin:40px auto 0;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-size:13px;display:flex;justify-content:space-between}
+
+.wa{position:fixed;right:24px;bottom:24px;z-index:60;background:#25d366;color:#fff;border-radius:50px;padding:14px 22px;font-weight:700;
+  box-shadow:0 12px 30px rgba(37,211,102,.45);display:flex;gap:8px;align-items:center;animation:zipla 2.5s infinite}
+@keyframes zipla{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.demo{position:fixed;left:16px;bottom:16px;z-index:60;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:6px 12px;border-radius:20px}
+
+.gor{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.gor.acik{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .menu{display:none}.arama{grid-template-columns:1fr 1fr;margin:-40px 5vw 0}.arama button{grid-column:span 2;padding:18px}
+  .sayaclar,.deneyim{grid-template-columns:1fr 1fr}.odalar,.temalar{grid-template-columns:1fr}
+  .kesfet{grid-template-columns:1fr;grid-template-rows:none}.kesfet .yer{height:200px}.yer:first-child{grid-row:auto}
+  .alt-grid{grid-template-columns:1fr}.yorum-ust{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================================================================
+     ŞABLON AYARLARI — her pansiyon için SADECE burayı değiştir
+     ================================================================== -->
+<script>
+const AYAR = {
+  isim: "Yelken Pansiyon",
+  sehir: "Sinop",
+  slogan: "Karadeniz'in en güzel <em>gün batımı</em> burada",
+  aciklama: "Kumsala yürüme mesafesinde, tertemiz daireler ve sizi evinizde hissettiren bir aile sıcaklığı.",
+  telefon: "+90 532 744 00 57",
+  whatsapp: "905327440057",
+  adres: "Zeytinlik Mah., Yelkenli Sk. No:19, Sinop Merkez",
+  puan: "4,5",
+  yorumSayisi: 103,
+  kumsalDk: 7,
+  // Arka plan fotoğrafı (Pexels, ücretsiz lisans). İşletmenin kendi fotoğrafıyla değiştirilebilir.
+  arkaPlan: "https://images.pexels.com/photos/8391276/pexels-photo-8391276.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  odalar: [
+    // foto: örnek oda fotoğrafları (Pexels, ücretsiz). İşletmenin kendi fotoğraflarıyla değiştirilecek.
+    { ad: "Deniz Esintisi", kisi: 2, fiyat: 1800, ozellik: ["Mutfak","Klima","Wi-Fi","Balkon"], renk: ["#1aa3a8","#0f5470"], populer: false,
+      foto: "https://images.pexels.com/photos/7745929/pexels-photo-7745929.jpeg?auto=compress&cs=tinysrgb&w=800" },
+    { ad: "Gün Batımı Suit", kisi: 3, fiyat: 2400, ozellik: ["Deniz manzarası","Mutfak","Klima","Wi-Fi"], renk: ["#ff7a59","#ffb547"], populer: true,
+      foto: "https://images.pexels.com/photos/39894350/pexels-photo-39894350.jpeg?auto=compress&cs=tinysrgb&w=800" },
+    { ad: "Aile Dairesi", kisi: 4, fiyat: 3000, ozellik: ["2 yatak odası","Mutfak","Çamaşır mak.","Wi-Fi"], renk: ["#0f5470","#0b2233"], populer: false,
+      foto: "https://images.pexels.com/photos/18801062/pexels-photo-18801062.jpeg?auto=compress&cs=tinysrgb&w=800" }
+  ]
+};
+</script>
+
+<nav id="nav">
+  <div class="logo">⛵ <span class="x-isim"></span></div>
+  <div class="menu"><a href="#odalar">Odalar</a><a href="#deneyim">Deneyim</a><a href="#kesfet">Keşfet</a><a href="#yorumlar">Yorumlar</a></div>
+  <a href="#" class="nav-btn x-wa">Rezervasyon</a>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="hero-foto" id="heroFoto"></div>
+  <div class="hero-karart"></div>
+  <div class="martı" style="top:22%;animation-delay:-4s">🕊️</div>
+  <div class="martı" style="top:30%;animation-duration:24s;animation-delay:-12s;font-size:15px">🕊️</div>
+  <div class="tekne">⛵</div>
+  <svg class="dalga" style="height:26%;animation-duration:22s" viewBox="0 0 2880 300" preserveAspectRatio="none"><path fill="#0f5470" opacity=".55" d="M0 120 Q360 40 720 120 T1440 120 T2160 120 T2880 120 V300 H0Z"/></svg>
+  <svg class="dalga" style="height:20%;animation-duration:15s" viewBox="0 0 2880 300" preserveAspectRatio="none"><path fill="#0b3a52" opacity=".8" d="M0 150 Q360 80 720 150 T1440 150 T2160 150 T2880 150 V300 H0Z"/></svg>
+  <svg class="dalga" style="height:13%;animation-duration:10s" viewBox="0 0 2880 300" preserveAspectRatio="none"><path fill="#fbf6ee" d="M0 170 Q360 110 720 170 T1440 170 T2160 170 T2880 170 V300 H0Z"/></svg>
+  <div class="hero-ic">
+    <div class="rozet">⭐ <b class="x-puan"></b> · Google'da <span class="x-yorum"></span>+ misafir değerlendirmesi</div>
+    <h1 class="x-slogan"></h1>
+    <p class="x-aciklama"></p>
+    <div class="btnler">
+      <a href="#odalar" class="btn btn-ana">Odaları Keşfet →</a>
+      <a href="#" class="btn btn-cam x-wa">💬 WhatsApp'tan Sor</a>
+    </div>
+  </div>
+</header>
+
+<form class="arama" id="arama">
+  <div class="alan"><label>Giriş</label><input type="date" id="giris" required></div>
+  <div class="alan"><label>Çıkış</label><input type="date" id="cikis" required></div>
+  <div class="alan"><label>Yetişkin</label><select id="yet"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+  <div class="alan"><label>Çocuk</label><select id="coc"><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
+  <button type="submit">Müsaitlik Sor</button>
+</form>
+
+<div class="sayaclar gor">
+  <div class="sayac"><b data-say="puan">0</b><span>Google puanı</span></div>
+  <div class="sayac"><b data-say="yorum">0</b><span>Mutlu misafir yorumu</span></div>
+  <div class="sayac"><b data-say="kumsal">0</b><span>Dakika kumsala</span></div>
+  <div class="sayac"><b>%0</b><span>Komisyon, doğrudan rezervasyon</span></div>
+</div>
+
+<section id="odalar">
+  <div class="kap">
+    <div class="bas gor"><div class="etiket">Konaklama</div><h2>Size özel hazırlanmış<br>dairelerimiz</h2><p>Her biri ev konforunda, tertemiz ve denize birkaç adım uzaklıkta.</p></div>
+    <div class="odalar" id="odaListe"></div>
+  </div>
+</section>
+
+<section class="koyu" id="deneyim">
+  <div class="kap">
+    <div class="bas gor"><div class="etiket">Neden biz?</div><h2>Bir otelden fazlası,<br>bir ev sıcaklığı</h2><p>Misafirlerimizin bizi tekrar tekrar seçmesinin sebepleri.</p></div>
+    <div class="deneyim">
+      <div class="kart gor"><div class="ik">🏖️</div><h3>Kumsala Yakın</h3><p>Sabah kahvenizi içip birkaç dakikada kendinizi kumda bulun.</p></div>
+      <div class="kart gor"><div class="ik">✨</div><h3>Pırıl Pırıl</h3><p>Her konaklama öncesi titizlikle temizlenen, bakımlı daireler.</p></div>
+      <div class="kart gor"><div class="ik">🤝</div><h3>Aile Sıcaklığı</h3><p>Sorularınıza her an yanıt veren, güler yüzlü ev sahipleri.</p></div>
+      <div class="kart gor"><div class="ik">💸</div><h3>Şeffaf Fiyat</h3><p>Çocuk ve ekstra kişi ücretleri dahil her şey baştan net.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kesfet">
+  <div class="kap">
+    <div class="bas gor"><div class="etiket">Çevrede</div><h2><span class="x-sehir"></span>'u keşfedin</h2><p>Konaklamanızı unutulmaz kılacak duraklar, hepsi kısa mesafede.</p></div>
+    <div class="kesfet gor">
+      <div class="yer" style="background:linear-gradient(160deg,#1aa3a8,#0b2233)"><span>🏖️ Yürüme mesafesi</span><h3>Karakum Plajı</h3></div>
+      <div class="yer" style="background:linear-gradient(160deg,#c98b5b,#5b3a29)"><span>🏰 Tarihi</span><h3>Sinop Kalesi</h3></div>
+      <div class="yer" style="background:linear-gradient(160deg,#6b7f8e,#2c3a45)"><span>🏛️ Müze</span><h3>Tarihi Cezaevi</h3></div>
+      <div class="yer" style="background:linear-gradient(160deg,#2e8b57,#123d2a)"><span>🌲 Doğa</span><h3>Hamsilos Koyu</h3></div>
+      <div class="yer" style="background:linear-gradient(160deg,#ff7a59,#8c2f39)"><span>🐟 Lezzet</span><h3>Balıkçılar Çarşısı</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="yorumlar" style="padding-top:0">
+  <div class="kap">
+    <div class="bas gor"><div class="etiket">Misafirlerimiz</div><h2>Misafirlerimiz en çok<br>neyi seviyor?</h2></div>
+    <div class="yorum-ust gor">
+      <div class="buyuk-puan x-puan"></div>
+      <div><div class="yildizlar">★★★★★</div><p style="color:#5d6c72"><b class="x-yorum"></b>+ Google değerlendirmesine göre</p></div>
+    </div>
+    <div class="temalar">
+      <div class="tema gor"><b>Temizlik</b><p>En çok övülen özellik</p><div class="bar"><i data-w="96"></i></div></div>
+      <div class="tema gor"><b>Ev sahibi</b><p>İlgili ve yardımsever</p><div class="bar"><i data-w="94"></i></div></div>
+      <div class="tema gor"><b>Konum</b><p>Kumsala ve merkeze yakın</p><div class="bar"><i data-w="88"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta gor">
+  <h2>Yaz yaklaşıyor, yerler hızla doluyor</h2>
+  <p>Tarihlerinizi yazın, müsaitlik ve fiyatı dakikalar içinde WhatsApp'tan iletelim.</p>
+  <a href="#" class="btn btn-ana x-wa">💬 Hemen Rezervasyon Yap</a>
+</div>
+
+<footer>
+  <div class="alt-grid">
+    <div><div class="logo" style="margin-bottom:14px">⛵ <span class="x-isim"></span></div><p class="x-aciklama"></p></div>
+    <div><h4>İletişim</h4><p>📞 <span class="x-tel"></span></p><p>📍 <span class="x-adres"></span></p></div>
+    <div><h4>Hızlı Erişim</h4><p><a href="#odalar">Odalar</a></p><p><a href="#kesfet">Keşfet</a></p><p><a href="#" class="x-wa">Rezervasyon</a></p></div>
+  </div>
+  <div class="telif"><span>© 2026 <span class="x-isim"></span></span><span>7/24 açık</span></div>
+</footer>
+
+<a href="#" class="wa x-wa">💬 Rezervasyon</a>
+<div class="demo">Tasarım örneği · fiyatlar temsilidir</div>
+
+<script>
+const A = AYAR, $ = s => document.querySelectorAll(s);
+document.title = `${A.isim} · ${A.sehir}`;
+const doldur = (sinif, deger, html) => $(sinif).forEach(e => html ? e.innerHTML = deger : e.textContent = deger);
+doldur(".x-isim", A.isim); doldur(".x-sehir", A.sehir); doldur(".x-slogan", A.slogan, true);
+doldur(".x-aciklama", A.aciklama); doldur(".x-tel", A.telefon); doldur(".x-adres", A.adres);
+doldur(".x-puan", A.puan); doldur(".x-yorum", A.yorumSayisi);
+const waLink = msg => `https://wa.me/${A.whatsapp}?text=${encodeURIComponent(msg)}`;
+$(".x-wa").forEach(e => { e.href = waLink(`Merhaba, ${A.isim} için müsaitlik sormak istiyorum.`); e.target = "_blank"; });
+
+// arka plan fotoğrafı
+document.getElementById("heroFoto").style.backgroundImage = `url("${A.arkaPlan}")`;
+
+// odalar
+const sahne = (r, i) => `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${r[0]}"/><stop offset="1" stop-color="${r[1]}"/></linearGradient></defs>
+<rect width="400" height="240" fill="url(#g${i})"/><circle cx="300" cy="70" r="34" fill="#fff" opacity=".35"/>
+<rect x="40" y="60" width="150" height="110" rx="6" fill="#fff" opacity=".18"/><line x1="115" y1="60" x2="115" y2="170" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<path d="M40 130 Q80 120 115 130 T190 130 V170 H40Z" fill="#fff" opacity=".25"/>
+<rect x="210" y="150" width="160" height="40" rx="10" fill="#fff" opacity=".85"/><rect x="220" y="130" width="50" height="26" rx="8" fill="#fff" opacity=".95"/><rect x="310" y="130" width="50" height="26" rx="8" fill="#fff" opacity=".95"/>
+<rect x="0" y="200" width="400" height="40" fill="#000" opacity=".12"/></svg>`;
+document.getElementById("odaListe").innerHTML = A.odalar.map((o, i) => `
+  <div class="oda gor"><div class="oda-gorsel">${o.foto ? `<img src="${o.foto}" alt="${o.ad}" loading="lazy" onerror="this.outerHTML=''">` : ""}${o.foto ? "" : sahne(o.renk, i)}${o.populer ? '<div class="populer">🔥 En çok tercih edilen</div>' : ""}</div>
+  <div class="oda-ic"><h3>${o.ad}</h3><p style="color:#6b7a80">👥 ${o.kisi} kişiye kadar</p>
+  <div class="ozler">${o.ozellik.map(x => `<span>${x}</span>`).join("")}</div>
+  <div class="oda-alt"><div class="fiyat">₺${o.fiyat.toLocaleString("tr-TR")} <small>/ gece</small></div>
+  <a class="mini" target="_blank" href="${waLink(`Merhaba, ${o.ad} için müsaitlik sormak istiyorum.`)}">Sor →</a></div></div></div>`).join("");
+
+// form
+document.getElementById("arama").onsubmit = e => { e.preventDefault(); const v = id => document.getElementById(id).value;
+  window.open(waLink(`Merhaba, rezervasyon talebi:\nGiriş: ${v("giris")}\nÇıkış: ${v("cikis")}\nYetişkin: ${v("yet")}\nÇocuk: ${v("coc")}`), "_blank"); };
+
+// nav
+addEventListener("scroll", () => document.getElementById("nav").classList.toggle("dolu", scrollY > 60));
+
+// animasyonlar
+const say = (el, hedef, ondalik) => { let t = 0; const adim = () => { t += 1/60; const k = Math.min(t/1.6, 1), v = hedef * (1 - Math.pow(1-k, 3));
+  el.textContent = ondalik ? v.toFixed(1).replace(".", ",") : Math.round(v) + (el.dataset.say === "yorum" ? "+" : ""); if (k < 1) requestAnimationFrame(adim); }; adim(); };
+const gozcu = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; el.classList.add("acik");
+  el.querySelectorAll("[data-say]").forEach(b => { const s = b.dataset.say;
+    say(b, s === "puan" ? parseFloat(A.puan.replace(",", ".")) : s === "yorum" ? A.yorumSayisi : A.kumsalDk, s === "puan"); });
+  el.querySelectorAll("[data-w]").forEach(b => b.style.width = b.dataset.w + "%"); gozcu.unobserve(el); }), { threshold: .2 });
+$(".gor").forEach(e => gozcu.observe(e));
+</script>
+</body>
+</html>
